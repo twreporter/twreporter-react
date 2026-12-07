@@ -16,7 +16,6 @@ import {
 } from '@twreporter/react-components/lib/rwd'
 import twreporterRedux from '@twreporter/redux'
 import { date2yyyymmdd } from '@twreporter/core/lib/utils/date'
-import { MEMBER_ROLE } from '@twreporter/core/lib/constants/member-role'
 import { getSignInHref } from '@twreporter/core/lib/utils/sign-in-href'
 import EmptyState from '@twreporter/react-components/lib/empty-state'
 import RedirectToSignIn from '@twreporter/react-components/lib/bookmark-list/redirect-to-sign-in'
@@ -30,12 +29,13 @@ import MemberDonationPage from '../components/member-page/donation/index'
 import OldMemberDonationPage from '../components/member-page/donation/index-old'
 import EmailSubscription from '../components/member-page/email-subscription'
 import MobileMemberPage from '../components/member-page/mobile-page/mobile-member-page'
+import useMemberPrivileges from '../components/member-page/exclusive-offers/use-member-privileges'
 import ExclusiveOffers from '../components/member-page/exclusive-offers'
 
 // constants
 import siteMeta from '../constants/site-meta'
 import routes from '../constants/routes'
-import { MEMBER_ROLE_DATA } from '../constants/role'
+import { getMemberCard } from '../constants/role'
 
 // lodash
 import get from 'lodash/get'
@@ -130,11 +130,6 @@ const OnlyForGTM = styled.div`
   visibility: hidden;
 `
 
-const getActiveRole = roles => {
-  const roleKey = MEMBER_ROLE[(roles?.[0]?.key)] || MEMBER_ROLE.explorer
-  return MEMBER_ROLE_DATA[roleKey]
-}
-
 const { actions, reduxStateFields } = twreporterRedux
 const { getUserData } = actions
 
@@ -174,14 +169,22 @@ const MemberPage = () => {
   const readPostsSec = useSelector(state =>
     get(state, [reduxStateFields.user, 'readPostsSec'], 0)
   )
-  const isPeriodicPatron = useSelector(state =>
-    get(state, [reduxStateFields.user, 'isPeriodicPatron'])
+  const apiOrigin = useSelector(state =>
+    get(state, [reduxStateFields.origins, 'api'])
+  )
+  const privileges = useMemberPrivileges(
+    isAuthed &&
+      Boolean(matchPath(pathname, routes.memberPage.exclusiveOffersPage.path)),
+    apiOrigin,
+    userID,
+    jwt
   )
 
+  const { role, isFriend, assetKey } = getMemberCard(roles)
   const memberData = {
     email,
     name: `${lastName}${firstName}`,
-    role: getActiveRole(roles),
+    role,
     joinDate: date2yyyymmdd(registrationDate, '/'),
   }
 
@@ -298,6 +301,7 @@ const MemberPage = () => {
               <Route exact path={routes.memberPage.path}>
                 <MemberData
                   role={memberData.role}
+                  isFriend={isFriend}
                   email={memberData.email}
                   joinDate={memberData.joinDate}
                   name={memberData.name || ''}
@@ -318,16 +322,16 @@ const MemberPage = () => {
                 <EmailSubscription />
               </Route>
               <Route path={routes.memberPage.exclusiveOffersPage.path}>
-                <ExclusiveOffers
-                  role={memberData.role}
-                  isPeriodicPatron={isPeriodicPatron}
-                />
+                <ExclusiveOffers privileges={privileges} />
               </Route>
             </Switch>
           </ContentContainer>
           <Route exact path={routes.memberPage.path}>
             <RoleCardContainer>
-              <MemberRoleCard roleKey={memberData.role.key} />
+              <MemberRoleCard
+                roleKey={memberData.role.key}
+                assetKey={assetKey}
+              />
             </RoleCardContainer>
           </Route>
         </PageContainer>
@@ -337,6 +341,7 @@ const MemberPage = () => {
           <PageContainer>
             <MobileMemberPage
               role={memberData.role}
+              titleAssetKey={assetKey}
               email={memberData.email}
               joinDate={memberData.joinDate}
               name={memberData.name || ''}
@@ -364,10 +369,7 @@ const MemberPage = () => {
           </Route>
           <Route path={routes.memberPage.exclusiveOffersPage.path}>
             <ContentContainer>
-              <ExclusiveOffers
-                role={memberData.role}
-                isPeriodicPatron={isPeriodicPatron}
-              />
+              <ExclusiveOffers privileges={privileges} />
             </ContentContainer>
           </Route>
         </Switch>
