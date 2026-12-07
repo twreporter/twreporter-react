@@ -98,10 +98,12 @@ const ExclusiveOffers = ({ privileges }) => (
               cards={privileges.granted}
               granted
             />
-            <PrivilegeSection
-              title="尚未擁有的權益"
-              cards={privileges.missing}
-            />
+            {privileges.missing?.length ? (
+              <PrivilegeSection
+                title="尚未擁有的權益"
+                cards={privileges.missing}
+              />
+            ) : null}
           </Content>
         ))}
     </LoadingMask>
