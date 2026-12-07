@@ -68,6 +68,7 @@ const PrivilegeSection = ({ title, cards, granted = false }) => (
             icon={card.image_url}
             badge={card.badge}
             description={card.description}
+            dimmed={!granted}
             discountCode={granted ? card.discount_code : null}
             links={granted ? card.links : []}
           />
