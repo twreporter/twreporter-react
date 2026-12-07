@@ -16,6 +16,7 @@ export const MEMBER_ROLE_DATA = {
 }
 
 export function getMemberCard(roles) {
+  // go-api returns non-expired roles in descending weight order.
   const activeRole = roles?.find(role =>
     Object.prototype.hasOwnProperty.call(MEMBER_ROLE_DATA, role?.key)
   )
