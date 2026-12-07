@@ -53,6 +53,7 @@ const MemberData = ({
   email = 'user@email.com',
   joinDate = '2023/9/1',
   name = '',
+  isFriend = false,
   articleReadCount = 0,
   articleReadingTimeUnit = READING_TIME_UNIT.minute,
   articleReadingTime = 0,
@@ -101,7 +102,7 @@ const MemberData = ({
         <TitleContainer>
           <P1 text={'方案身分'} />
         </TitleContainer>
-        <P1 text={role.name} />
+        <P1 text={isFriend ? `${role.name}｜報導者之友` : role.name} />
       </RowContainer>
       <DividerContainer>
         <Divider />
@@ -136,6 +137,7 @@ MemberData.propTypes = {
   email: PropTypes.string,
   joinDate: PropTypes.string,
   name: PropTypes.string,
+  isFriend: PropTypes.bool,
   articleReadCount: PropTypes.number,
   articleReadingTimeUnit: PropTypes.oneOf(Object.values(READING_TIME_UNIT)),
   articleReadingTime: PropTypes.number,

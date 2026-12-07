@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import React from 'react'
 import styled from 'styled-components'
 import PropTypes from 'prop-types'
 // @twreporter
@@ -6,20 +6,16 @@ import { colorGrayscale } from '@twreporter/core/lib/constants/color'
 import { P1, P2 } from '@twreporter/react-components/lib/text/paragraph'
 import { LinkButton } from '@twreporter/react-components/lib/button'
 import Badge from '@twreporter/react-components/lib/badge'
-// context
-import { CoreContext } from '../../../contexts'
 
 const CardContainer = styled.div`
   display: flex;
   justify-content: flex-start;
   flex-direction: column;
   min-width: 240px;
-  height: 244px;
+  min-height: 244px;
   padding: 24px;
   border-radius: 2px;
   background-color: ${colorGrayscale.white};
-  opacity: ${props => (props.$disabled ? 0.4 : 1)};
-  pointer-events: ${props => (props.$disabled ? 'none' : 'auto')};
 `
 
 const IconAndBadge = styled.div`
@@ -57,20 +53,17 @@ const LinkContainer = styled.div`
 `
 
 const Card = ({
-  disabled = false,
   badge = '',
   icon,
   title,
   description,
+  discountCode,
   links = [],
 }) => {
-  const { releaseBranch } = useContext(CoreContext)
   return (
-    <CardContainer $disabled={disabled}>
+    <CardContainer>
       <IconAndBadge>
-        <Icon
-          src={`https://www.twreporter.org/assets/exclusive-offers/${releaseBranch}/${icon}.svg`}
-        />
+        {icon && <Icon src={icon} alt="" />}
         {badge ? (
           <BadgeContainer>
             <Badge
@@ -85,6 +78,7 @@ const Card = ({
       <Title text={title} weight={P1.Weight.BOLD} />
       <Gap $height={8} />
       <Description text={description} />
+      {discountCode && <Description text={`折扣碼：${discountCode}`} />}
       {links.length > 0 && (
         <LinkContainer>
           {links.map((link, index) => (
@@ -93,7 +87,7 @@ const Card = ({
               TextComponent={P2}
               type={LinkButton.Type.UNDERLINE}
               text={link.text}
-              link={{ to: link.link, isExternal: true, target: '_blank' }}
+              link={{ to: link.url, isExternal: true, target: '_blank' }}
             />
           ))}
         </LinkContainer>
@@ -102,13 +96,13 @@ const Card = ({
   )
 }
 Card.propTypes = {
-  icon: PropTypes.string.isRequired,
+  icon: PropTypes.string,
   badge: PropTypes.string,
-  disabled: PropTypes.bool,
+  discountCode: PropTypes.string,
   links: PropTypes.arrayOf(
     PropTypes.shape({
       text: PropTypes.string.isRequired,
-      to: PropTypes.string.isRequired,
+      url: PropTypes.string.isRequired,
     })
   ),
   title: PropTypes.string.isRequired,
