@@ -16,6 +16,7 @@ const CardContainer = styled.div`
   padding: 24px;
   border-radius: 2px;
   background-color: ${colorGrayscale.white};
+  opacity: ${props => (props.$dimmed ? 0.4 : 1)};
 `
 
 const IconAndBadge = styled.div`
@@ -58,10 +59,11 @@ const Card = ({
   title,
   description,
   discountCode,
+  dimmed = false,
   links = [],
 }) => {
   return (
-    <CardContainer>
+    <CardContainer $dimmed={dimmed}>
       <IconAndBadge>
         {icon && <Icon src={icon} alt="" />}
         {badge ? (
@@ -99,6 +101,7 @@ Card.propTypes = {
   icon: PropTypes.string,
   badge: PropTypes.string,
   discountCode: PropTypes.string,
+  dimmed: PropTypes.bool,
   links: PropTypes.arrayOf(
     PropTypes.shape({
       text: PropTypes.string.isRequired,
