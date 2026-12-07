@@ -1,123 +1,119 @@
-import React, { useState, useEffect, useContext } from 'react'
+import React, { useContext } from 'react'
 import styled from 'styled-components'
 import PropTypes from 'prop-types'
-import axios from 'axios'
-// context
+import Card from './card'
+import MobileTitleBar from './mobile-title-bar'
 import { CoreContext } from '../../../contexts'
-// components
-import RoleBenefits from './role-benefits'
-import PeriodicBenefits from './periodic-benefits'
-// @twreporter
-import { colorGrayscale } from '@twreporter/core/lib/constants/color'
-import { H3 } from '@twreporter/react-components/lib/text/headline'
-import mq from '@twreporter/core/lib/utils/media-query'
+import { Content, BenefitsContainer, CardListContainer } from './styles'
+import { Title2 } from '@twreporter/react-components/lib/title-bar'
 import FetchingWrapper from '@twreporter/react-components/lib/is-fetching-wrapper'
-// lodash
-import groupBy from 'lodash/groupBy'
-const _ = {
-  groupBy,
-}
+import { PillButton } from '@twreporter/react-components/lib/button'
+import {
+  MobileOnly,
+  TabletAndAbove,
+} from '@twreporter/react-components/lib/rwd'
+import origins from '@twreporter/core/lib/constants/request-origins'
 
 const ExclusiveOffersContainer = styled.div`
-  display: flex;
   width: 100%;
-  gap: 32px;
-  flex-direction: column;
-  ${mq.mobileOnly`
-    gap: 24px;
-  `}
-`
-
-const PageTitle = styled(H3)`
-  color: ${colorGrayscale.gray800};
 `
 
 const Loading = styled.div``
 const LoadingMask = FetchingWrapper(Loading)
 
-const ExclusiveOffers = ({ role, isPeriodicPatron }) => {
-  const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState(null)
-  const [isPeriodicPatronValue, setIsPeriodicPatronValue] = useState(false)
-  const [periodicCards, setPeriodicCards] = useState([])
-  const [roleCards, setRoleCards] = useState([])
+const DonateButton = styled(PillButton)`
+  flex-shrink: 0;
+  text-decoration: none;
+`
 
+const TrailblazerHeading = () => {
   const { releaseBranch } = useContext(CoreContext)
-  const getPeriodicCard = async () => {
-    try {
-      const { data } = await axios.get(
-        `https://www.twreporter.org/assets/exclusive-offers/${releaseBranch}/periodic.json`
-      )
-      setPeriodicCards(data || [])
-    } catch (err) {
-      console.error('Error fetching periodic cards:', err)
-    }
-  }
-
-  const getRoleCards = async () => {
-    try {
-      setIsLoading(true)
-      const { data } = await axios.get(
-        `https://www.twreporter.org/assets/exclusive-offers/${releaseBranch}/${role.key}.json`
-      )
-      const groupedCards = _.groupBy(data, 'role')
-      setRoleCards(groupedCards || [])
-    } catch (err) {
-      console.error('Error fetching role cards:', err)
-      setError('Failed to load exclusive offers')
-    } finally {
-      setIsLoading(false)
-    }
-  }
-
-  useEffect(() => {
-    if (isPeriodicPatron !== undefined) {
-      setIsPeriodicPatronValue(isPeriodicPatron)
-    }
-  }, [isPeriodicPatron])
-
-  // fetch data from GCP
-  useEffect(() => {
-    if (isPeriodicPatronValue) {
-      getPeriodicCard()
-    }
-  }, [isPeriodicPatronValue])
-
-  useEffect(() => {
-    if (role) {
-      getRoleCards()
-    }
-  }, [role])
-
-  // error state
-  if (error) {
-    return (
-      <ExclusiveOffersContainer>
-        <PageTitle text="支持方案專屬回饋" />
-        <div>{error}</div>
-      </ExclusiveOffersContainer>
-    )
+  const heading = {
+    title: '成為開創者',
+    subtitle: '每月贊助 500 元以上，享更多回饋',
+    renderButton: (
+      <DonateButton
+        forwardedAs="a"
+        href={origins.forClientSideRendering[releaseBranch]?.support}
+        target="_blank"
+        rel="noopener noreferrer"
+        text="立即贊助"
+        size={PillButton.Size.S}
+        style={PillButton.Style.DARK}
+      />
+    ),
   }
 
   return (
-    <ExclusiveOffersContainer>
-      <PageTitle text="支持方案專屬回饋" />
-      <LoadingMask isFetching={isLoading} showSpinner={isLoading}>
-        {isPeriodicPatronValue && periodicCards.length > 0 ? (
-          <PeriodicBenefits cards={periodicCards} />
-        ) : null}
-        {role ? <RoleBenefits role={role} cards={roleCards} /> : null}
-      </LoadingMask>
-    </ExclusiveOffersContainer>
+    <>
+      <TabletAndAbove>
+        <Title2 {...heading} />
+      </TabletAndAbove>
+      <MobileOnly>
+        <MobileTitleBar {...heading} />
+      </MobileOnly>
+    </>
   )
 }
 
+const PrivilegeSection = ({ title, cards, granted = false }) => (
+  <BenefitsContainer>
+    {granted ? <Title2 title={title} /> : <TrailblazerHeading />}
+    {cards.length ? (
+      <CardListContainer>
+        {cards.map(card => (
+          <Card
+            key={card.key}
+            title={card.name}
+            icon={card.image_url}
+            badge={card.badge}
+            description={card.description}
+            discountCode={granted ? card.discount_code : null}
+            links={granted ? card.links : []}
+          />
+        ))}
+      </CardListContainer>
+    ) : (
+      <p>目前沒有{title}</p>
+    )}
+  </BenefitsContainer>
+)
+
+PrivilegeSection.propTypes = {
+  title: PropTypes.string.isRequired,
+  cards: PropTypes.array.isRequired,
+  granted: PropTypes.bool,
+}
+
+const ExclusiveOffers = ({ privileges }) => (
+  <ExclusiveOffersContainer>
+    <LoadingMask isFetching={!privileges} showSpinner={!privileges}>
+      {privileges &&
+        (privileges.error ? (
+          <p>暫時無法載入權益，請稍後再試</p>
+        ) : (
+          <Content>
+            <PrivilegeSection
+              title="已擁有的權益"
+              cards={privileges.granted}
+              granted
+            />
+            <PrivilegeSection
+              title="尚未擁有的權益"
+              cards={privileges.missing}
+            />
+          </Content>
+        ))}
+    </LoadingMask>
+  </ExclusiveOffersContainer>
+)
+
 ExclusiveOffers.propTypes = {
-  role: PropTypes.shape({
-    key: PropTypes.string.isRequired,
-    name: PropTypes.string.isRequired,
+  privileges: PropTypes.shape({
+    error: PropTypes.bool,
+    granted: PropTypes.array,
+    missing: PropTypes.array,
   }),
-  isPeriodicPatron: PropTypes.bool,
 }
 
 export default ExclusiveOffers

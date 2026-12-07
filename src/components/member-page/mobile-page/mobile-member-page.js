@@ -17,6 +17,7 @@ const RoleCardContainer = styled.div`
 
 const MobileMemberPage = ({
   role = { key: MEMBER_ROLE.explorer, name: '探索者' },
+  titleAssetKey,
   email,
   joinDate,
   name = '',
@@ -33,6 +34,7 @@ const MobileMemberPage = ({
       <RoleCardContainer>
         <MobileMemberRoleCard
           role={roleKey}
+          titleAssetKey={titleAssetKey}
           releaseBranch={releaseBranch}
           email={email}
           joinDate={joinDate}
@@ -53,6 +55,7 @@ MobileMemberPage.propTypes = {
     key: PropTypes.string.isRequired,
     name: PropTypes.string.isRequired,
   }),
+  titleAssetKey: PropTypes.string,
   email: PropTypes.string,
   joinDate: PropTypes.string,
   name: PropTypes.string,
