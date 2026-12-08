@@ -16,14 +16,18 @@ const Image = styled.img`
   `}
 `
 
-const MemberRoleCard = ({ roleKey = MEMBER_ROLE.explorer }) => {
+const MemberRoleCard = ({
+  roleKey = MEMBER_ROLE.explorer,
+  assetKey = roleKey,
+}) => {
   const { releaseBranch } = useContext(CoreContext)
-  const imageUrl = `https://www.twreporter.org/assets/user-role-card/${releaseBranch}/${roleKey}.png`
+  const imageUrl = `https://www.twreporter.org/assets/user-role-card/${releaseBranch}/${assetKey}.png`
   return <Image src={imageUrl}></Image>
 }
 
 MemberRoleCard.propTypes = {
   roleKey: PropTypes.oneOf(Object.values(MEMBER_ROLE)),
+  assetKey: PropTypes.string,
 }
 
 export default MemberRoleCard
