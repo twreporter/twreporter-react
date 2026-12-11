@@ -1711,13 +1711,13 @@
     styled-components "^6.0.0"
     stylis "^4.0.0"
 
-"@twreporter/index-page@2.3.3":
-  version "2.3.3"
-  resolved "https://registry.yarnpkg.com/@twreporter/index-page/-/index-page-2.3.3.tgz#a2f2c2c2f51d1dafe023de36c9478bbe7fa83c42"
-  integrity sha512-sKm7oooQol21Uq1ekEF1VmthBvG5aom8WQqBTnK2TNobj6xObcpxpgPLEFtYLDchlc35g5GxLRibbBImH3+T5Q==
+"@twreporter/index-page@2.3.4":
+  version "2.3.4"
+  resolved "https://registry.yarnpkg.com/@twreporter/index-page/-/index-page-2.3.4.tgz#655f811e0c0768f0b6c657f2f57b7b33353435ce"
+  integrity sha512-jGz26LwHCg2f8ic04EGXfnFm7l+jL7zjZ0YJtqMKLN4cw2SjAqWk9igfIIHjkqWrhoo1VhsD3P0pJhZQV3rkSQ==
   dependencies:
     "@twreporter/core" "^1.29.1"
-    "@twreporter/react-components" "^9.13.0"
+    "@twreporter/react-components" "^9.13.1"
     lodash "^4.0.0"
     prop-types "^15.0.0"
     react "^18.2.0"
@@ -1730,15 +1730,15 @@
     stylis "^4.0.0"
     swiper "6.8.4"
 
-"@twreporter/react-article-components@2.10.4":
-  version "2.10.4"
-  resolved "https://registry.yarnpkg.com/@twreporter/react-article-components/-/react-article-components-2.10.4.tgz#990747bddd6c2e64eb92d45724fa943f970ff9e3"
-  integrity sha512-gPFO0eLSj5ixEqAubvfQ4juRd1o0lrfhi3+AOQid1Zorbl16yvjtoOEQeqTvC61xX5hTOW3LFkgGelXE96mOIg==
+"@twreporter/react-article-components@2.10.5":
+  version "2.10.5"
+  resolved "https://registry.yarnpkg.com/@twreporter/react-article-components/-/react-article-components-2.10.5.tgz#d613f4f3bfc4e571d61681a785d041136252c125"
+  integrity sha512-tiEC2ZC1JakLbunmUPR8jrNjSF96qoBk5bqHA8Td0HJ772i0OUpysBj/WDQoBQMCDJiQf+k3x1VbojSXlzHgVA==
   dependencies:
     "@twreporter/core" "^1.29.1"
-    "@twreporter/react-components" "^9.13.0"
-    "@twreporter/redux" "^8.5.0"
-    "@twreporter/universal-header" "^3.3.3"
+    "@twreporter/react-components" "^9.13.1"
+    "@twreporter/redux" "^8.6.0"
+    "@twreporter/universal-header" "^3.3.4"
     howler "^2.2.3"
     isomorphic-dompurify "^2.26.0"
     lodash "^4.17.11"
@@ -1751,13 +1751,13 @@
     styled-components "^6.0.0"
     stylis "^4.0.0"
 
-"@twreporter/react-components@9.13.0", "@twreporter/react-components@^9.13.0":
-  version "9.13.0"
-  resolved "https://registry.yarnpkg.com/@twreporter/react-components/-/react-components-9.13.0.tgz#7dedf1f7ed78017e6d011173f746cff701e86efc"
-  integrity sha512-tQ/iXNLyUo/FGxn/tryjNIBuKzOuAZKa7Kt59Q/ccXH/l5uIaUgtKoPWZhNPfQggk52Cl0nyg/WgmKbK8moCiw==
+"@twreporter/react-components@9.13.1", "@twreporter/react-components@^9.13.1":
+  version "9.13.1"
+  resolved "https://registry.yarnpkg.com/@twreporter/react-components/-/react-components-9.13.1.tgz#624586d68ff446eae666a5633bcdfb6edf0b54fb"
+  integrity sha512-QCWz6oJkfi/DRiuFeetXMXY5dPQNI4M9MSk9MGiz8dJdbPwU1iBNshc/64upWTJGV4SVO4ZTJPilqkDW3p2CsA==
   dependencies:
     "@twreporter/core" "^1.29.1"
-    "@twreporter/redux" "^8.5.0"
+    "@twreporter/redux" "^8.6.0"
     fontfaceobserver-es "^3.3.3"
     hoist-non-react-statics "^2.3.1"
     lodash "^4.0.0"
@@ -1771,10 +1771,10 @@
     styled-components "^6.0.0"
     stylis "^4.0.0"
 
-"@twreporter/redux@^8.5.0":
-  version "8.5.0"
-  resolved "https://registry.yarnpkg.com/@twreporter/redux/-/redux-8.5.0.tgz#f2f7be581a08523a8ba18e2fe03447db07574989"
-  integrity sha512-nWEmYTQoMmsSo7HS2K2Px6xJAS23MzfDzKjPPw5HpV1e9mTm+X7zXKQokH/u6hDrk8s7Wdp2fgaU4wJbWkfG4w==
+"@twreporter/redux@^8.6.0":
+  version "8.6.0"
+  resolved "https://registry.yarnpkg.com/@twreporter/redux/-/redux-8.6.0.tgz#ceca285cc537afd04b0b0077341d8128925348c3"
+  integrity sha512-RhS0Ho9cDgjGtNL1AlwKirtfnmPI+zU7aFgDAp9ZNuA6zwq4vrbWW9Qqkh+XORiYvdJUIVCi4lDCU3duqFaIbw==
   dependencies:
     "@reduxjs/toolkit" "^2.2.5"
     "@twreporter/core" "^1.29.1"
@@ -1790,15 +1790,15 @@
     redux "^5.0.1"
     redux-thunk "^3.1.0"
 
-"@twreporter/universal-header@3.3.3", "@twreporter/universal-header@^3.3.3":
-  version "3.3.3"
-  resolved "https://registry.yarnpkg.com/@twreporter/universal-header/-/universal-header-3.3.3.tgz#647e4da185b66a5af2ec5112b86c34942b4d0457"
-  integrity sha512-IO2ArZImJLdNDfgYNzZL8yoMqbfyviGc+cFvGaCwahjxluAql8tqDztjCOdRE9/B1kTD+nmTAYyxAMlY9wvxUQ==
+"@twreporter/universal-header@3.3.4", "@twreporter/universal-header@^3.3.4":
+  version "3.3.4"
+  resolved "https://registry.yarnpkg.com/@twreporter/universal-header/-/universal-header-3.3.4.tgz#6d57e9b39e189cb2f6c7f21b4f3be8a30ba77431"
+  integrity sha512-mNgLQz/nZwHPZLQB+uK5f4+VxxAlHLY6Vhe+DKfaKSxTSAm7glL8NRqNdb6ED3TWLlXKz/jC7VrYhCj07UEOkQ==
   dependencies:
     "@material-symbols/svg-400" "^0.27.2"
     "@reduxjs/toolkit" "^2.2.5"
     "@twreporter/core" "^1.29.1"
-    "@twreporter/react-components" "^9.13.0"
+    "@twreporter/react-components" "^9.13.1"
     lodash "^4.17.11"
     prop-types "^15.6.2"
     querystring "^0.2.0"
