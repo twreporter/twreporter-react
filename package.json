@@ -40,7 +40,7 @@
     "@twreporter/react-components": "9.13.1-rc.0",
     "@twreporter/redux": "^8.6.0-rc.0",
     "@twreporter/universal-header": "3.3.4-rc.0",
-    "axios": "^0.19.0",
+    "axios": "^0.34.0",
     "compression": "^1.7.4",
     "cookie-parser": "^1.4.3",
     "core-js": "3",
